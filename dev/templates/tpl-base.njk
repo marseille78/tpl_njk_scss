@@ -1,0 +1,19 @@
+{% import "base/head.njk" as head %}
+
+{% set hasJsLib = false %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+{{ head.head('Nunjucks', false, false, false ) }}
+
+<body class="page page--{{bodyClass}}">
+  {% block content %}{% endblock %}
+
+  {% if hasJsLib %}
+  <script src="js/libs.min.js"></script>
+  {% endif %}
+
+  <script src="js/main.js"></script>
+</body>
+</html>

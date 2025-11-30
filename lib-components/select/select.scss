@@ -1,0 +1,42 @@
+.select {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    display: block;
+    // Малюємо трикутник
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10.4px 6px 0 6px;
+    border-color: #7e9bbd transparent transparent transparent;
+    // Знімаємо клік з трикутника
+    pointer-events: none;
+  }
+}
+.select__field {
+  width: 100%;
+  padding: 10px 35px 10px 15px;
+  border: 1px solid #7e9bbd;
+  background-color: #fff;
+  border-radius: 6px;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+
+  // IE 10 і 11
+  &::-ms-expand {
+    display: none;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px #38577a, 0 0 10px #7e9bbd;
+  }
+}
+.select__option {
+}

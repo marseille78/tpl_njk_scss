@@ -1,0 +1,17 @@
+{% macro main(dataCheckbox) %}
+<div class="checkbox">
+  {% for item in dataCheckbox %}
+  <label class="checkbox__item">
+    <input
+      type="checkbox"
+      name="{{ item.name }}"
+      class="checkbox__input"
+      value="{{ item.value }}"
+      {% if item.checked %}checked{% endif %}
+    >
+    <span class="checkbox__custom"></span>
+    <span class="checkbox__label">{{ item.label }}</span>
+  </label>
+  {% endfor %}
+</div>
+{% endmacro %}

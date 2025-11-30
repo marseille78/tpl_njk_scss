@@ -1,0 +1,16 @@
+{% macro main(data) %}
+<div class="select">
+  <select
+    class="select__field"
+    {% if data.name %}name="{{ data.name }}"{% endif %}
+  >
+    {% for item in data.list %}
+      <option
+        class="select__option"
+        value="{{ item.value }}"
+        {% if item.selected %}selected{% endif %}
+      >{{ item.label }}</option>
+    {% endfor %}
+  </select>
+</div>
+{% endmacro %}

@@ -1,0 +1,89 @@
+// JS
+
+.dropdown {
+  position: relative;
+}
+.dropdown__toggle {
+  position: relative;
+  width: 100%;
+  height: 46px;
+  padding: 10px 35px 10px 15px;
+  border: 1px solid #7e9bbd;
+  background-color: #fff;
+  border-radius: 6px;
+  appearance: none;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(176, 198, 225, 0.6);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    display: block;
+    // Малюємо трикутник
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10.4px 6px 0 6px;
+    border-color: #7e9bbd transparent transparent transparent;
+    // Знімаємо клік з трикутника
+    pointer-events: none;
+  }
+}
+.dropdown__list {
+  display: none;
+
+  .dropdown.opened & {
+    display: block;
+  }
+
+  position: absolute;
+  left: 0;
+  top: 52px;
+  z-index: 1;
+
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(176, 198, 225, 0.6);
+
+  border-radius: 6px;
+  width: 100%;
+}
+.dropdown__list-item {
+  margin: 0;
+  padding: 13px 20px;
+  border: 1px solid #7e9bbd;
+  border-bottom-width: 0;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(176, 198, 225, 0.26);
+  }
+
+  &:first-child {
+    border-radius: 6px 6px 0 0;
+  }
+
+  &:last-child {
+    border-bottom-width: 1px;
+    border-radius: 0 0 6px 6px;
+  }
+
+  &.active {
+    background-color: rgba(176, 198, 225, 0.26);
+  }
+}
+.dropdown__field {
+  display: none;
+}

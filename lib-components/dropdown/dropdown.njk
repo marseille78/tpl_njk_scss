@@ -1,0 +1,25 @@
+{% macro main(data) %}
+  <!-- .dropdown START -->
+  <div class="dropdown" data-dropdown="">
+    <button
+      class="dropdown__toggle"
+      data-dropdown-toggle=""
+      type="button"
+    >Заметки путешественника</button>
+    <ul class="dropdown__list">
+      {% for item in data.list %}
+        <li
+          class="dropdown__list-item{{ ' active' if item.selected }}"
+          data-value="{{ item.value }}"
+        >{{ item.label }}</li>
+      {% endfor %}
+    </ul>
+    <input
+      type="text"
+      name="dropdown"
+      value=""
+      class="dropdown__field"
+    >
+  </div>
+  <!-- .dropdown END -->
+{% endmacro %}

@@ -1,0 +1,17 @@
+{% macro radio(dataRadio) %}
+  <div class="radio">
+    {% for item in dataRadio %}
+      <label class="radio__item">
+        <input
+          class="radio__input"
+          type="radio"
+          name="{{ item.name }}"
+          value="{{ item.value }}"
+          {% if item.checked %}checked{% endif %}
+        >
+        <span class="radio__custom"></span>
+        <span class="radio__label">{{ item.label }}</span>
+      </label>
+    {% endfor %}
+  </div>
+{% endmacro %}
