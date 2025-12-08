@@ -1,0 +1,29 @@
+{% macro main(data) %}
+  <!-- .countdown START -->
+  <div class="countdown" data-countdown="">
+
+    {% if data.title %}
+      <div class="countdown__title">{{ data.title }}</div>
+    {% endif %}
+
+    <div class="countdown__inner">
+        <div class="countdown__time">
+            <div data-countdown-days="">00</div>
+            <small>дней</small>
+        </div>
+        <div class="countdown__time">
+            <div data-countdown-hours="">00</div>
+            <small>часов</small>
+        </div>
+        <div class="countdown__time">
+            <div data-countdown-minutes="">00</div>
+            <small>минут</small>
+        </div>
+        <div class="countdown__time">
+            <div data-countdown-seconds="">00</div>
+            <small>секунд</small>
+        </div>
+    </div>
+  </div>
+  <!-- .countdown END -->
+{% endmacro %}

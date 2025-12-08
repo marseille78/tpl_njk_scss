@@ -1,23 +1,19 @@
-# tpl_pug_scss
+# tpl_njk_scss
 
 ## Структура проекта
 
 ```
 normalize.css - Підключається як стороння бібліотека в lib.min.css
 
-dev/
-|
-|– abstracts/ (or utilities/)
-|   |– bemto/               // PUG-міксін для роботи з БЕМ
-|   |– mixins.pug           // Загальні PUG-міксіни
-|   |– vars.scss            // SCSS-змінні
+dev/         // SCSS-змінні
 |
 |– base/
 |   |– base.scss            // Базові стилі
 |   |– fonts.scss           // Міксін з підключення шрифтів
-|   |– head.pug             // Pug-міксін тега <head>
+|   |– head.njk             // njk-макрос тега <head>
 |   |– helpers.scss         // Класи-хелпери
 |   |– icons.scss           // Підключення PNG-іконок
+|   |– vars.scss            // SCSS-змінні
 |   |– sprite.scss          // Налаштування PNG-спрайта (генерується у випадку необхідності)
 |
 |– components/              // Директорія компонентів. Кожен лежить у власній директорії
@@ -28,9 +24,9 @@ dev/
 |
 |- img/                     // Директорія для зображень
 |
-|– layout/                  // Загальні шаблони сторінок
+|– layout/                  // Структурні елементи сторінок
 |
-|– pages/                   // Pug-файли, що відповідають за рендерінг одноіменних HTML-сторінок (index.pug => index.html, ...)
+|– pages/                   // Njk-файли, що відповідають за рендерінг одноіменних HTML-сторінок (index.njk => index.html, ...)
 |
 |- svg/                     // Директорія для SVG-файлів, з яких роблять SVG-спрайт
 |
@@ -59,4 +55,104 @@ app/
 |- img/                     // Зображення
 |
 |- fonts/                   // Шрифти (за необхідністю)
+```
+
+## NJK
+
+### Визначення корньового каталогу
+
+```js
+nunjucksRender({
+  path: ["dev/"],
+});
+```
+
+### Шаблони
+
+```njk
+<!-- template.njk -->
+<!-- Приймаємо змінну bodyClass -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>{{ data.title }}</title>
+  <meta charset="utf-8" />
+  <meta content="{{ data.author }}" name="author" />
+  <meta content="{{ data.description }}" name="description" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+  <link rel="stylesheet" href="css/libs.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body class="page page--{{bodyClass}}">
+  {% block content %}{% endblock %}
+
+  {% if hasJsLib %}
+  <script src="js/libs.min.js"></script>
+  {% endif %}
+
+  <script src="js/main.js"></script>
+</body>
+</html>
+```
+
+```njk
+<!-- page.njk -->
+<!-- Визначаємо для шаблона змінну bodyClass -->
+
+{% extends "templates/tpl-base.njk" %}
+
+{% set bodyClass = "home" %}
+
+{% block content %}
+  <div>Block's content</div>
+{% endblock %}
+```
+
+### Макроси
+
+```njk
+<!-- Імпорт -->
+
+{% import "partials/head.njk" as head %}
+
+<!-- Виклик -->
+
+{{ head.head(dataHead) }}
+```
+
+### JS
+
+```njk
+<script>
+{% raw %}
+  const x = 1 + 2;
+  console.log(x);
+{% endraw %}
+</script>
+```
+
+### Атрібути
+
+1. **Через `if` прямо всередині тега**
+
+Працює найчастіше, найчитабельніший варіант:
+
+```njk
+<div class="card" {% if isActive %}data-active="true"{% endif %}>
+  Контент
+</div>
+```
+
+2. **Через тернарний оператор**
+
+```njk
+{{ "true" if bool }}
+```
+
+```njk
+{{ "true" if bool else "false" }}
 ```

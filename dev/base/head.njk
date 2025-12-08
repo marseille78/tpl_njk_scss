@@ -1,21 +1,23 @@
-{% macro head(title, author, description, hasCssLibs) %}
-<title>{{title}}</title>
-<meta charset="utf-8" />
+{% macro head(data) %}
+<head>
+  <title>{{ data.title }}</title>
+  <meta charset="utf-8" />
 
-{% if author %}
-<meta content="{{author}}" name="author" />
-{% endif %}
+  {% if data.author %}
+  <meta content="{{ data.author }}" name="author" />
+  {% endif %}
 
-{% if description %}
-<meta content="{{description}}" name="description" />
-{% endif %}
+  {% if data.description %}
+  <meta content="{{ data.description }}" name="description" />
+  {% endif %}
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta content="IE=edge" http-equiv="X-UA-Compatible" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta content="IE=edge" http-equiv="X-UA-Compatible" />
 
-{% if hasCssLibs %}
-<link rel="stylesheet" href="css/libs.min.css" />
-{% endif %}
+  {% if data.hasCssLibs %}
+  <link rel="stylesheet" href="css/libs.min.css" />
+  {% endif %}
 
-<link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
 {% endmacro %}

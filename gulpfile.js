@@ -41,7 +41,10 @@ exports.icons = task.icons;
 // Збірка
 exports.default = $.gulp.series(
   task.clear,
-  $.gulp.parallel(task.libcss, task.libjs),
+  $.gulp.parallel(
+    task.libcss,
+    // task.libjs
+  ),
   $.gulp.parallel(
     task.njk,
     task.scss,

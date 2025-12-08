@@ -3,10 +3,10 @@ const libList = [
   "node_modules/normalize.css/normalize.css",
 
   /* Swiper */
-  "node_modules/swiper/swiper-bundle.min.css",
+  // "node_modules/swiper/swiper-bundle.min.css",
 
   /* Bootstrap */
-  "node_modules/bootstrap/dist/css/bootstrap.min.css",
+  // "node_modules/bootstrap/dist/css/bootstrap.min.css",
 ];
 
 const libcss = () => {
